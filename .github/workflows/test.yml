@@ -2,28 +2,33 @@ on:
   push:
 
 jobs:
-  test-liunux:
+  test-linux:
     strategy:
+      fail-fast: false
       matrix:
-        cc: [gcc-10, gcc-11, gcc-12, gcc-13, clang-13, clang-14, clang-15]
-    runs-on: ubuntu-22.04
+        os: [ubuntu-26.04]
+        cc: [gcc-13, gcc-14, gcc-15, clang-20, clang-21, clang-22]
+        include:
+          - { os: ubuntu-24.04, cc: gcc-12 }
+          - { os: ubuntu-24.04, cc: clang-16 }
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: test
         run: make CC=${{ matrix.cc }}
   test-macos:
     runs-on: macos-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: test
         run: make
   test-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Setup cl
         uses: ilammy/msvc-dev-cmd@v1
       - name: Compile stresstest
