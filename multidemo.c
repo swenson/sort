@@ -199,7 +199,6 @@ void run_tests(void) {
   srand48(SEED);
   total_time = 0.0;
 #ifdef SET_SORT_EXTRA
-
   for (i = 0; i < RUNS; i++) {
     fill(arr, SIZE);
     memcpy(dst, arr, sizeof(int64_t) * SIZE);
@@ -367,7 +366,6 @@ void run_tests2(void) {
   srand48(SEED);
   total_time = 0.0;
 #ifdef SET_SORT_EXTRA
-
   for (i = 0; i < RUNS; i++) {
     fill(arr, SIZE);
     memcpy(dst, arr, sizeof(int64_t) * SIZE);

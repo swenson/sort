@@ -619,7 +619,7 @@ static void GRAIL_SMART_MERGE_WITHOUT_BUFFER(SORT_TYPE *arr, int *alen1, int *at
   if (len1 && SORT_CMP_A(arr + (len1 - 1), arr + len1) - ftype >= 0) {
     while (len1) {
       h = ftype ? GRAIL_BIN_SEARCH_LEFT(arr + len1, len2, arr) : GRAIL_BIN_SEARCH_RIGHT(arr + len1, len2,
-          arr);
+        arr);
 
       if (h != 0) {
         GRAIL_ROTATE(arr, len1, h);

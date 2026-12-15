@@ -61,11 +61,9 @@ void capitalize(const char *word, char *new_word) {
 
 int platform_bits(void) {
 #if defined (__amd64__) || defined (__x86_64__)
-
   if (1) { /* avoid two returns in a row */
     return 64;
   }
-
 #endif
   /* backup case */
   return sizeof(void *) * 8;
