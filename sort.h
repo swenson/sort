@@ -923,12 +923,18 @@ static void BINARY_INSERTION_SORT_START(SORT_TYPE *dst, const size_t start, cons
     x = dst[i];
     location = BINARY_INSERTION_FIND(dst, x, i);
 
-    for (j = i - 1; j >= location; j--) {
-      dst[j + 1] = dst[j];
-
-      if (j == 0) { /* check edge case because j is unsigned */
-        break;
+    /* Check if location is positive: no need to check j against 0 and
+       allows the compiler to optimize to memmove. */
+    if (location) {
+      for (j = i - 1; j >= location; j--) {
+        dst[j + 1] = dst[j];
       }
+    } else {
+      for (j = i - 1; j; j--) {
+        dst[j + 1] = dst[j];
+      }
+
+      dst[1] = dst[0];
     }
 
     dst[location] = x;
