@@ -1437,14 +1437,17 @@ static void QUICK_SORT_RECURSIVE(SORT_TYPE *dst, const size_t original_left,
 
     /* recurse only on the small part to avoid degenerate stack sizes */
     /* and manually do tail call on the large part */
-    if (new_pivot - 1U - left > right - new_pivot - 1U) {
+    if (new_pivot - left > right - new_pivot) {
       /* left is bigger than right */
       QUICK_SORT_RECURSIVE(dst, new_pivot + 1U, right);
       /* tail call for left */
       right = new_pivot - 1U;
     } else {
-      /* right is bigger than left */
-      QUICK_SORT_RECURSIVE(dst, left, new_pivot - 1U);
+      /* right is at least as big as left */
+      if (new_pivot > left) {
+        QUICK_SORT_RECURSIVE(dst, left, new_pivot - 1U);
+      }
+
       /* tail call for right */
       left = new_pivot + 1U;
     }
