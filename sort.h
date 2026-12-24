@@ -1450,7 +1450,7 @@ static void QUICK_SORT_RECURSIVE(SORT_TYPE *dst, const size_t original_left,
   }
 }
 
-void QUICK_SORT(SORT_TYPE *dst, const size_t size) {
+SORT_DEF void QUICK_SORT(SORT_TYPE *dst, const size_t size) {
   /* don't bother sorting an array of size 1 */
   if (size <= 1) {
     return;
