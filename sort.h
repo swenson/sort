@@ -1399,7 +1399,7 @@ static void QUICK_SORT_RECURSIVE(SORT_TYPE *dst, const size_t original_left,
   size_t new_pivot;
   size_t middle;
   int loop_count = 0;
-  const int max_loops = 64 - CLZ(original_right - original_left); /* ~lg N */
+  const int max_loops = 64 - CLZ((original_right - original_left) | 1U); /* ~lg N */
   left = original_left;
   right = original_right;
 
