@@ -933,9 +933,7 @@ static __inline size_t BINARY_INSERTION_FIND(SORT_TYPE *dst, const SORT_TYPE x,
   cx = dst[c];
 
   while (1) {
-    const int val = SORT_CMP(x, cx);
-
-    if (val < 0) {
+    if (SORT_CMP(x, cx) < 0) {
       if (c - l <= 1) {
         return c;
       }
@@ -1086,7 +1084,6 @@ SORT_DEF size_t MERGE_SORT_IN_PLACE_BACKMERGE(SORT_TYPE *dst1, size_t l1,
 SORT_DEF void MERGE_SORT_IN_PLACE_RMERGE(SORT_TYPE *dst, size_t len, size_t lp,
     size_t r) {
   size_t i, lq;
-  int cv;
 
   if (SORT_CMP(dst[lp], dst[lp - 1]) >= 0) {
     return;
@@ -1099,13 +1096,10 @@ SORT_DEF void MERGE_SORT_IN_PLACE_RMERGE(SORT_TYPE *dst, size_t len, size_t lp,
     size_t q = i, j;
 
     for (j = lp; j <= lq; j += r) {
-      cv = SORT_CMP(dst[j], dst[q]);
-
-      if (cv == 0) {
-        cv = SORT_CMP(dst[j + r - 1], dst[q + r - 1]);
-      }
-
-      if (cv < 0) {
+      if (SORT_CMP(dst[j], dst[q]) < 0) {
+        q = j;
+      } else if ((SORT_CMP(dst[j], dst[q]) == 0) &&
+                 (SORT_CMP(dst[j + r - 1], dst[q + r - 1]) < 0)) {
         q = j;
       }
     }
@@ -1295,16 +1289,11 @@ static __inline size_t QUICK_SORT_PARTITION(SORT_TYPE *dst, const size_t left,
   SORT_TYPE value = dst[pivot];
   size_t index = left;
   size_t i;
-  int not_all_same = 0;
   /* move the pivot to the right */
   SORT_SWAP(dst[pivot], dst[right]);
 
   for (i = left; i < right; i++) {
-    int cmp = SORT_CMP(dst[i], value);
-    /* check if everything is all the same */
-    not_all_same |= cmp;
-
-    if (cmp < 0) {
+    if (SORT_CMP(dst[i], value) < 0) {
       SORT_SWAP(dst[i], dst[index]);
       index++;
     }
@@ -1312,8 +1301,15 @@ static __inline size_t QUICK_SORT_PARTITION(SORT_TYPE *dst, const size_t left,
 
   SORT_SWAP(dst[right], dst[index]);
 
-  /* avoid degenerate case */
-  if (not_all_same == 0) {
+  if (index == left) {
+    /* nothing is smaller than the pivot: check if everything is all the same
+       to avoid the degenerate case */
+    for (i = left + 1; i <= right; i++) {
+      if (SORT_CMP(dst[i], value) != 0) {
+        return index;
+      }
+    }
+
     return SIZE_MAX;
   }
 

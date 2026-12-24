@@ -29,6 +29,7 @@
 
 enum {
   FILL_RANDOM,
+  FILL_RANDOM_WIDE,
   FILL_SAME,
   FILL_SORTED,
   FILL_SORTED_10,
@@ -42,6 +43,7 @@ enum {
 
 char *test_names[FILL_LAST_ELEMENT] = {
   "random numbers",
+  "random numbers that differ by more than an int",
   "same number",
   "sorted numbers",
   "sorted blocks of length 10",
@@ -106,6 +108,14 @@ static void fill_random(int64_t *dst, const int size) {
 
   for (i = 0; i < size; i++) {
     dst[i] = lrand48();
+  }
+}
+
+static void fill_random_wide(int64_t *dst, const int size) {
+  int i;
+
+  for (i = 0; i < size; i++) {
+    dst[i] = (int64_t)lrand48() * 4096;
   }
 }
 
@@ -186,6 +196,10 @@ static void fill(int64_t *dst, const int size, int type) {
 
   case FILL_SWAPPED_N8:
     fill_swapped(dst, size, size / 8);
+    break;
+
+  case FILL_RANDOM_WIDE:
+    fill_random_wide(dst, size);
     break;
 
   case FILL_SAME:
