@@ -313,7 +313,8 @@ static void SQRT_SORT_COMBINE_BLOCKS(SORT_TYPE *arr, int len, int LL, int lblock
       p = u - 1;
 
       for (v = u; v < NBlk; v++) {
-        kc = SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock);
+        kc = (SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock) > 0) -
+             (SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock) < 0);
 
         if (kc > 0 || (kc == 0 && tags[p] > tags[v])) {
           p = v;
@@ -987,7 +988,8 @@ static void GRAIL_COMBINE_BLOCKS(SORT_TYPE *keys, SORT_TYPE *arr, int len, int L
       p = u - 1;
 
       for (v = u; v < NBlk; v++) {
-        kc = SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock);
+        kc = (SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock) > 0) -
+             (SORT_CMP_A(arr1 + p * lblock, arr1 + v * lblock) < 0);
 
         if (kc > 0 || (kc == 0 && SORT_CMP_A(keys + p, keys + v) > 0)) {
           p = v;
