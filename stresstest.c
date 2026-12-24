@@ -220,7 +220,10 @@ static void fill(int64_t *dst, const int size, int type) {
     diff += usec2 - usec1; \
   } \
   printf(" - %s, %10.1f usec\n", res ? "ok" : "FAILED", diff); \
-  if (!res) return 0; \
+  if (!res) { \
+    free(dst); \
+    return 1; \
+  } \
 } while (0)
 
 
@@ -241,7 +244,10 @@ static void fill(int64_t *dst, const int size, int type) {
     diff += usec2 - usec1; \
   } \
   printf(" - %s, %10.1f usec\n", res ? "ok" : "FAILED", diff); \
-  if (!res) return 0; \
+  if (!res) { \
+    free(dst); \
+    return 1; \
+  } \
 } while (0)
 
 int run_tests(int64_t *sizes, int sizes_cnt, int type) {
