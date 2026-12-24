@@ -394,6 +394,25 @@ void stable_tests(void) {
 #endif
 }
 
+/* Quick sort on an array that is mostly copies of its smallest element. */
+#define DUPLICATES_SIZE 1000000
+
+static int duplicates_test(void) {
+  int i, res;
+  int64_t *dst = (int64_t *)malloc(DUPLICATES_SIZE * sizeof(int64_t));
+  printf("-------\nRunning tests with mostly the smallest number:\n-------\n");
+
+  for (i = 0; i < DUPLICATES_SIZE; i++) {
+    dst[i] = (lrand48() % 100 == 0) ? 1 + lrand48() : 0;
+  }
+
+  sorter_quick_sort(dst, DUPLICATES_SIZE);
+  res = verify(dst, DUPLICATES_SIZE);
+  printf("%-29s - %s\n", "sort.h quick_sort", res ? "ok" : "FAILED");
+  free(dst);
+  return !res;
+}
+
 int main(void) {
   int i = 0;
   int64_t sizes[TESTS];
@@ -415,5 +434,5 @@ int main(void) {
     }
   }
 
-  return 0;
+  return duplicates_test();
 }
